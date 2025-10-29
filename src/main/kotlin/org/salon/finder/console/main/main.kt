@@ -58,5 +58,5 @@ fun listSalons() {
     println("You Chose List All Placemarks")
 }
 fun deleteSalon() {
-    println("You Chose delete a salon")
+    println("You Chose to delete a salon")
 }
