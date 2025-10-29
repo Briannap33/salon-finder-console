@@ -1,12 +1,11 @@
 package org.salon.finder.console.main
 
 import mu.KotlinLogging
+import org.salon.finder.console.models.salonModel
 
 private val logger = KotlinLogging.logger {}
 
-
-var salonN = ""
-var salonT = ""
+var salon = salonModel()
 
 
 fun main() {
@@ -53,14 +52,13 @@ fun menu() : Int {
 }
 fun addSalon(){
 
-
     println("Adding Salon")
     println()
     print("Enter a Salon Name:")
-    salonN = readLine()!!
+    salon.salonN = readLine()!!
     print("Enter a Salon type:")
-    salonT = readLine()!!
-    println("You have confirmed $salonN to be a $salonT salon")
+    salon.salonT = readLine()!!
+    println("You have confirmed ${salon.salonN} to be a ${salon.salonT} salon")
 
 
 }
@@ -68,11 +66,11 @@ fun addSalon(){
 fun updateSalon() {
     println("updating Salon")
     println()
-    print("Enter the fixed name for [ $salonN ] : ")
-    salonN = readLine()!!
-    print("Enter the right desctiption for [ $salonT ] : ")
-    salonT = readLine()!!
-    println("You have updated the salon name to be $salonN that works with $salonT ")
+    print("Enter the fixed name for [ ${salon.salonN} ] : ")
+    salon.salonN = readLine()!!
+    print("Enter the right description for [ ${salon.salonT} ] : ")
+    salon.salonT = readLine()!!
+    println("You have updated the salon name to be ${salon.salonN} that works with $salon.salonN ")
 }
 
 fun listSalons() {
