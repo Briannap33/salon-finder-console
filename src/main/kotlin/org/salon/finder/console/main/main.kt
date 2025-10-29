@@ -22,6 +22,7 @@ fun main() {
             2 -> updateSalon()
             3 -> listSalons()
             4 -> deleteSalon()
+            5 -> findSalon()
             -1 -> println("Exiting App")
             else -> println("Invalid Option")
         }
@@ -39,6 +40,7 @@ fun menu() : Int {
     println(" 2. Update Salon")
     println(" 3. List All Salon")
     println(" 4. Delete Salon")
+    println(" 5. Find Salon")
     println("-1. Exit")
     println()
     print("Enter an integer : ")
@@ -65,30 +67,79 @@ fun addSalon(){
         logger.info("Salon Added : [ $salon ]")
     }
     else
-        logger.info("Placemark Not Added")
+        logger.info("Salon Not Added")
 
 }
 
 fun updateSalon() {
     println("updating Salon")
     println()
-    print("Enter the fixed name for [ ${salon.name} ] : ")
-    salon.name = readLine()!!
-    print("Enter the right description for [ ${salon.type} ] : ")
-    salon.type = readLine()!!
-    println("You have updated the salon name to be ${salon.name} that works with $salon.type ")
+    listSalons()
+    var searchId = getId()
+    val aSalon = search(searchId)
+    val tempName : String?
+    val tempType : String?
+
+    if(aSalon != null) {
+        print("Enter a new name for [ " + aSalon.name + " ] : ")
+        tempName= readLine()!!
+        print("Enter a Salon Type for [ " + aSalon.type + " ] : ")
+        tempType = readLine()!!
+
+        if (tempName.isNotEmpty() && tempType.isNotEmpty()) {
+            aSalon.name = tempName
+            aSalon.type = tempType
+            println(
+                "You updated [ " + aSalon.name + " ] for salon name " +
+                        "and [ " + aSalon.type + " ] for type of salon")
+            println("\nSalon Updated : [ $aSalon ]")
+        }
+        else
+            println("\nSalon Not Updated...")
+    }
+    else
+        println("\nSalon Not Updated...")
 }
 
 fun listSalons() {
-    println("You Chose List All Placemarks")
+    println("You Chose List All Salons")
     println()
     salons.forEach {println("$it")}
 }
 
 
-
-
-
 fun deleteSalon() {
     println("You Chose to delete a salon")
 }
+
+fun findSalon() {
+
+    var searchId = getId()
+    val aSalon = search(searchId)
+
+    if(aSalon != null)
+        println("Salon Details [ $aSalon ]")
+    else
+        println("Salon Not Found...")
+}
+
+fun getId() : Long {
+    var strId : String?
+    var searchId : Long
+
+    print("Enter id to Search/Update a salon : ")
+    strId = readLine()!!
+    searchId = if (strId.toLongOrNull() != null && !strId.isEmpty())
+        strId.toLong()
+    else
+        -9
+    return searchId
+}
+
+
+fun search(id: Long) : salonModel? {
+    var foundSalon: salonModel? = salons.find { p -> p.id == id }
+    return foundSalon
+}
+
+
