@@ -48,12 +48,17 @@ fun menu() : Int {
 }
 fun addSalon(){
     var salonN : String
+    var salonT : String
 
     println("Add Salon")
     println()
     print("Enter a Salon Name:")
     salonN = readLine()!!
-    println("You have confirmed $salonN as the name of the salon")
+    print("Enter a Salon type:")
+    salonT = readLine()!!
+    println("You have confirmed $salonN to be a $salonT salon")
+
+
 }
 
 fun updateSalon() {
