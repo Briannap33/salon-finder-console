@@ -10,14 +10,14 @@ fun main() {
 
     var input: Int
 
-    input = menu()
+
     do {
         input = menu()
         when(input) {
-            1 -> println("You Chose to Add Salon")
-            2 -> println("You Chose to Update Salon")
-            3 -> println("You Chose to List all Salons")
-            4 -> println("You Chose to Delete a Salon")
+            1 -> addSalon()
+            2 -> updateSalon()
+            3 -> listSalons()
+            4 -> deleteSalon()
             -1 -> println("Exiting App")
             else -> println("Invalid Option")
         }
@@ -47,7 +47,13 @@ fun menu() : Int {
     return option
 }
 fun addSalon(){
-    println("You Chose Add Salon")
+    var salonN : String
+
+    println("Add Salon")
+    println()
+    print("Enter a Salon Name:")
+    salonN = readLine()!!
+    println("You have confirmed $salonN as the name of the salon")
 }
 
 fun updateSalon() {
