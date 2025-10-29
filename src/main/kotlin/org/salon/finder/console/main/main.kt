@@ -4,7 +4,7 @@ import mu.KotlinLogging
 import org.salon.finder.console.models.salonModel
 
 private val logger = KotlinLogging.logger {}
-
+val salons = ArrayList<salonModel>()
 var salon = salonModel()
 
 
@@ -55,27 +55,40 @@ fun addSalon(){
     println("Adding Salon")
     println()
     print("Enter a Salon Name:")
-    salon.salonN = readLine()!!
+    salon.name = readLine()!!
     print("Enter a Salon type:")
-    salon.salonT = readLine()!!
-    println("You have confirmed ${salon.salonN} to be a ${salon.salonT} salon")
+    salon.type = readLine()!!
+    println("You have confirmed ${salon.name} to be a ${salon.type} salon")
 
+    if (salon.name.isNotEmpty() && salon.type.isNotEmpty()) {
+        salons.add(salon.copy())
+        logger.info("Salon Added : [ $salon ]")
+    }
+    else
+        logger.info("Placemark Not Added")
 
 }
 
 fun updateSalon() {
     println("updating Salon")
     println()
-    print("Enter the fixed name for [ ${salon.salonN} ] : ")
-    salon.salonN = readLine()!!
-    print("Enter the right description for [ ${salon.salonT} ] : ")
-    salon.salonT = readLine()!!
-    println("You have updated the salon name to be ${salon.salonN} that works with $salon.salonN ")
+    print("Enter the fixed name for [ ${salon.name} ] : ")
+    salon.name = readLine()!!
+    print("Enter the right description for [ ${salon.type} ] : ")
+    salon.type = readLine()!!
+    println("You have updated the salon name to be ${salon.name} that works with $salon.type ")
 }
 
 fun listSalons() {
     println("You Chose List All Placemarks")
+    println()
+    salons.forEach {println("$it")}
 }
+
+
+
+
+
 fun deleteSalon() {
     println("You Chose to delete a salon")
 }
