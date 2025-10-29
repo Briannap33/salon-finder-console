@@ -4,6 +4,11 @@ import mu.KotlinLogging
 
 private val logger = KotlinLogging.logger {}
 
+
+var salonN = ""
+var salonT = ""
+
+
 fun main() {
     println("Salon finder Kotlin App Version 1.0")
     logger.info { "Launching Salon Finder Console App" }
@@ -47,10 +52,9 @@ fun menu() : Int {
     return option
 }
 fun addSalon(){
-    var salonN : String
-    var salonT : String
 
-    println("Add Salon")
+
+    println("Adding Salon")
     println()
     print("Enter a Salon Name:")
     salonN = readLine()!!
@@ -62,7 +66,13 @@ fun addSalon(){
 }
 
 fun updateSalon() {
-    println("You Chose Update Salon")
+    println("updating Salon")
+    println()
+    print("Enter the fixed name for [ $salonN ] : ")
+    salonN = readLine()!!
+    print("Enter the right desctiption for [ $salonT ] : ")
+    salonT = readLine()!!
+    println("You have updated the salon name to be $salonN that works with $salonT ")
 }
 
 fun listSalons() {
