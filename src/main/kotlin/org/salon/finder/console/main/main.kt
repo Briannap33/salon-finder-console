@@ -1,10 +1,11 @@
 package org.salon.finder.console.main
 
 import mu.KotlinLogging
+import org.salon.finder.console.models.salonMemStore
 import org.salon.finder.console.models.salonModel
 
 private val logger = KotlinLogging.logger {}
-val salons = ArrayList<salonModel>()
+val salons = salonMemStore()
 var salon = salonModel()
 
 
